@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commande WhatsApp</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0D1117;
+  color: #C9D1D9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background-color: #161B22;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,255,170,0.4);
+  max-width: 500px;
+  width: 90%;
+}
+
+h1 {
+  text-align: center;
+  color: #00FFAA;
+  margin-bottom: 20px;
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+input, select, textarea {
+  background-color: #0D1117;
+  color: #C9D1D9;
+}
+
+button {
+  background-color: #25D366;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Commander votre projet</h1>
+
+<form id="commandeForm">
+  <input type="text" id="nom" placeholder="Votre nom" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <select id="typeCommande" required>
+    <option value="">-- Choisir type de commande --</option>
+    <option value="Application Mobile">Application Mobile</option>
+    <option value="Site Web">Site Web</option>
+  </select>
+  <textarea id="details" placeholder="Décrivez votre projet" required></textarea>
+  <input type="text" id="contact" placeholder="Numéro WhatsApp (optionnel)">
+  <button type="submit">Envoyer via WhatsApp</button>
+</form>
+</div>
+
+<script>
+const form = document.getElementById("commandeForm");
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const nom = document.getElementById("nom").value;
+  const email = document.getElementById("email").value;
+  const type = document.getElementById("typeCommande").value;
+  const details = document.getElementById("details").value;
+  const contact = document.getElementById("contact").value;
+
+  // Ton numéro WhatsApp
+  const numeroWhatsApp = "50947025101";
+
+  // Message formaté
+  let message = `Bonjour Linesky,%0AJe souhaite passer une commande.%0A`;
+  message += `Nom: ${nom}%0AEmail: ${email}%0AType de commande: ${type}%0ADétails: ${details}`;
+  if(contact) message += `%0ANuméro WhatsApp: ${contact}`;
+
+  // Redirection vers WhatsApp
+  const url = `https://wa.me/${numeroWhatsApp}?text=${message}`;
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
